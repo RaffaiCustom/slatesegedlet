@@ -36,10 +36,6 @@
         linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
       background-size: 28px 28px;
     }
-    .doc-content {
-      white-space: pre-wrap;
-      line-height: 1.7;
-    }
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -83,7 +79,7 @@
           <div class="flex items-center gap-2">
             <span class="text-sm font-bold tracking-wider text-white sm:text-base">MŰVELETI TUDÁSBÁZIS</span>
             <span class="rounded border border-sky-500/30 bg-sky-500/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-sky-300">
-              v1.0
+              v1.1
             </span>
           </div>
           <p class="text-xs text-slate-400">Tananyagok, szabályzatok, segédletek és hivatkozások</p>
@@ -140,7 +136,7 @@
     <main class="min-w-0 flex-1">
       <div class="rounded-2xl border border-slate-800/90 bg-slate-900/75 p-5 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-7">
         <!-- Kategória jelvény + gombok -->
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
           <div>
             <span
               id="currentCategoryBadge"
@@ -167,8 +163,8 @@
           </div>
         </div>
 
-        <!-- Tartalom doboz -->
-        <div id="contentBox" class="doc-content rounded-xl border border-slate-800/80 bg-[#090e1a] p-5 text-sm text-slate-200 sm:text-[15px]"></div>
+        <!-- Strukturált tartalom doboz -->
+        <div id="contentBox" class="rounded-xl border border-slate-800/80 bg-[#090e1a] p-5 sm:p-6"></div>
 
         <!-- Előző / Következő navigáció -->
         <div class="mt-6 flex items-center justify-between gap-4 border-t border-slate-800/80 pt-4">
@@ -179,7 +175,7 @@
           >
             <span>&larr; Előző</span>
           </button>
-          <span id="pageCounter" class="text-xs font-medium text-slate-500">1 / 9</span>
+          <span id="pageCounter" class="text-xs font-medium text-slate-500">1 / 7</span>
           <button
             id="nextBtn"
             type="button"
@@ -193,71 +189,885 @@
   </div>
 
   <script>
-    // Ide kerülnek majd a szövegek mindegyik külön menüponthoz
     const SECTIONS = [
       {
         id: 'altalanos-tananyag',
         category: 'Általános',
         title: 'Általános tananyag',
-        content: 'Ide kerül az Általános tananyag szövege.'
+        subtitle: 'NNI — Központi Nyomozó Főosztály (KNYF) Szakmai Tananyag és Működési Szabályzat',
+        plainText: `NNI — Központi Nyomozó Főosztály (KNYF)
+Szakmai Tananyag és Működési Szabályzat
+
+1. Bevezető: Kik vagyunk, és mik NEM vagyunk?
+A Központi Nyomozó Főosztály (KNYF) a Nemzeti Nyomozó Iroda (NNI) operatív, civil ruhás magja.
+A legfontosabb alapszabály: MI NEM VAGYUNK HAGYOMÁNYOS RENDŐRSÉG!
+- NEM állítunk félre autókat egy törött indexlámpa vagy gyorshajtás miatt.
+- NEM igazoltatunk véletlenszerűen civileket az utcán ok nélkül.
+- NEM osztunk közlekedési bírságokat és csekkeket.
+- NEM reagálunk bolti lopásokra, kisebb koccanásokra vagy kocsmai verekedésekre (kivéve, ha lőfegyver is érintett).
+A mi feladatunk a szervezett bűnözés, a fegyver- és kábítószer-kereskedelem, az emberölések, valamint a súlyos bűnszervezetek felderítése. Rejtve, civilben, észrevétlenül dolgozunk. A nyomozó a háttérből irányít, és az elméjét használja a fegyvere helyett. A titoktartás és a feltűnésmentes munkavégzés a túlélésünk záloga.
+
+2. Megjelenés, Felszerelés és Jelvényhasználat
+- Dress Code: Hivatalos eljárások, kihallgatások és sajtótájékoztatók során a jelvény viselése elvárt. Célzott beépülés (pl. gettó, éjszakai klub) esetén az adott környezetnek megfelelő utcai ruházat viselendő. A KNYF nyomozói soha nem viselnek taktikai felszerelést (rohamsisak, vastag golyóálló mellény) az utcán — azt kizárólag a Bevetési Osztály használja, kivéve, ha külön utasítást kapnak rá.
+- Jelvény és azonosítás: A nyomozói jelvény civil ruhában rejtve hordandó (zsebben, belső övön). Intézkedés vagy letartóztatás megkezdésekor kötelező a jelvény felmutatása, illetve nyakba vagy külső övre tétele jól látható módon.
+- Fegyverviselés: A szolgálati maroklőfegyvert rejtve kell viselni (zakó alatt, tokban). Nagykaliberű fegyver (gépkarabély, sörétes puska) nem tartható kézben és nem viselhető háton az utcán. Ezek az eszközök kizárólag akkor alkalmazhatók, ha a nyomozó erre utasítást kap.
+
+3. Gépjárműhasználat és Járőrözés
+3.1 Civil (jelöletlen) autók használata: A KNYF kizárólag jelöletlen, sötétített ablakos civil gépjárműveket használ. Az autókban található rejtett megkülönböztető jelzést (villogó, sziréna) KIZÁRÓLAG vészhelyzetben, erősítésre vonulva vagy konkrét elfogásnál használjuk. A piros lámpán indokolatlanul átszirénázni szigorúan tilos.
+3.2 A nyomozói járőrözés fogalma (Cruising): A városban való lassú, cél nélkülinek tűnő civil autós haladás hivatalos nyomozói járőrözésnek minősül. Célja: gyanús alakok és bandaterületek vizuális megfigyelése, kábítószer-átadások és gyanús találkozók kiszúrása a mellékutcákban és sikátorokban, valamint körözött járművek vizuális azonosítása lebukás nélkül.
+
+4. Rádiózás és Egységek Alakítása
+4.1 Az egységszámok dinamikus képzése: Az egységek hívójele az adott alosztály NATO fonetikus ABC betűjeléből és a használt gépjármű rendszámának utolsó KÉT karakteréből áll össze.
+- ZERO: Főosztályvezetés, Parancsnokság (döntéshozók).
+- BRAVO: KNYF (civil ruhás nyomozók).
+- CHARLIE: BTO (Bűnügyi Technikai Osztály / helyszínelők).
+- DELTA: BO (Bevetési Osztály / taktikai egység).
+- AIR: Légi egység / helikopter.
+Példa: „NKI-073” rendszámú civil autóban két BRAVO nyomozó -> BRAVO-73 / B-73.
+4.2 Rádiózási protokoll és kötelező jelentések:
+- Szolgálat felvétele / leadása: Csak névvel és rendfokozattal. (Pl.: „Kovács Százados felveszi a szolgálatot, szép napot.”)
+- Egység megalakulása: Hívójel, rendfokozatok, feladat. (Pl.: „BRAVO-73 megalakul. Tagjai: Kovács Százados, Szabó Főhadnagy. Általános civil járőrözést / célzott megfigyelést hajtunk végre.”)
+- Inaktivitás / szerelés: „BRAVO-73 járműkarbantartás miatt 10 percig nem elérhető.”
+- Kiszállás / beépülés: „BRAVO-73 megérkezett a Vinewood-i autóstalálkozóra. Kiszállunk a járműből, civilként elvegyülünk a tömegben információgyűjtés céljából. Rádióforgalmazásunk a lebukás veszélye miatt szünetel.”
+
+5. Együttműködés a Társosztályokkal
+5.1 Kapcsolat a Bűnügyi Technikai Osztállyal (BTO): A nyomozó SOHA nem végzi el a helyszínelők munkáját. Helyszín biztosítása (külső/belső kordon), szigorúan kordonon kívül maradás, majd a CHARLIE egység tájékoztatása (briefing), és a jelentések (ujjlenyomat, DNS, szakvélemény) alapján történő továbbhaladás.
+5.2 Kapcsolat a Bevetési Osztállyal (BO): A KNYF az agy, a BO az izom. Tervezés és felderítés után a DELTA egység hajtja végre a behatolást; a nyomozók hátul maradnak, és csak „Helyszín tiszta” jelzés után lépnek be civil ruhában.
+
+6. Nyomozati Protokollok és Alapelvek
+6.1 MDC és információgyűjtés: Rendszámok, nevek, előélet és kapcsolati hálók lekérdezése kötelező az intézkedés előtt. Parancskérelemhez az MDC-ben megalapozott bizonyítékok és a vezetőség jóváhagyása szükséges.
+6.2 Informátorok (téglák) és fedett pénz: Találkozók rejtett, zárt helyeken vagy járművekben; fedett vásárláshoz vezetőségi engedély és a jelölt bankjegyek előzetes dokumentálása (fotó, sorozatszámok) kötelező.
+6.3 Megfigyelés: Szomszédos utcából, más járművek takarásából, megfelelő távolságból történjen — a cél a vizuális bizonyíték, nem az azonnali beavatkozás.
+
+7. Elfogás, Előállítás és Bizonyítékkezelés
+- Jogok és vádak ismertetése: Megbilincseléskor azonnal, tisztán és érthetően ismertetni kell a jogokat és az intézkedés/letartóztatás pontos okát.
+- Szállítás: Gyanúsítottat soha nem ültetünk civil autó anyósülésére.
+- Bűnjelek kezelése: Ha nincs jelen a BTO, kesztyűben, sorszámozott bűnjel-tasakba zárva, haladéktalanul bevételezni kell — a bizonyítéklánc nem szakadhat meg, csomagtartóban nem maradhat.
+
+8. Kényszerítő Eszközök és Fegyverhasználat
+- Lőfegyverhasználat: Kizárólag közvetlen, életet fenyegető támadás elhárítására; figyelmeztető lövés tilos.
+- Tűzharc protokoll: Fedezékkeresés, civilek biztonságba helyezése és azonnali BO erősítéskérés rádión — egyedül nincs frontális támadás túlerő ellen.
+
+9. OPSEC (Operatív Biztonság) és Titoktartás
+- Titkosított kommunikáció: Civilben kizárólag fülhallgatóval / rejtett headsettel szabad rádiózni; nyilvános helyen kerülendő a hangos szakzsargon, telefonon kódolt/körülíró megfogalmazás használatos.
+- Információvédelem: Bizalmas adatok, ügyrészletek, akták vagy informátorok megosztása tilos az érintetlen külsősökkel (szükségességi elv).
+- Digitális és fizikai lábnyom: Szolgálaton kívül és fedett műveletek közben nincs hivatalos hívójelhasználat, a civil járműveket rendszeresen cserélni kell.
+
+10. Különleges Operatív Eszközök és Technikák
+10.1 Lehallgatások és nyomkövetők (poloskák): GPS nyomkövető csak megalapozott gyanúval, észrevétlenül, kamerákon/tanúkon kívül helyezhető el és aktázandó. Hangrögzítők/poloskák csak sértetlen felvételként és pontos dokumentálással (időpont, helyszín, résztvevők) használhatók.
+10.2 Fedett vásárlások és ellenőrzött szállítás: Előzetes ZERO jóváhagyás és jelölt pénz dokumentálása kötelező. Legalább két rejtett BRAVO biztosító egység mellett történik; az átadás és a jelölt pénz átvétele után a kódjelre csapnak le a biztosítók és a DELTA.
+
+11. Aktakezelés és Hivatalos Dossziék
+11.1 Nyomozati akta felépítése: Személyi és járműprofilok, kapcsolati háló, időbélyeggel ellátott vizuális/technikai bizonyítékok, eseménynapló.
+11.2 Bizonyítékok láncolata: Minden lefoglalt tárgyról jegyzőkönyv készül, sorszámozott tasakban azonnal bevételezendő, jármű csomagtartójában tartósan nem tárolható.
+
+12. Túszhelyzeti és Vészhelyzeti Protokollok
+- Megelőzés és jeladó: Kockázatos helyzet előtt jeladó aktiválása, helyszín és várható időtartam előzetes jelentése.
+- Elrablás / túszul ejtés: Elsődleges cél az életben maradás; túlerő ellen nincs felesleges kockázat, vészjelzés vagy kódmondat használata, ha lehetséges.
+- Mentőakció indítása: Jelzés elmaradásakor vagy vészjelzéskor a ZERO készültséget rendel el; pozícióbemérés és területlezárás után a DELTA és az AIR végzi a mentést.
+
+13. Speciális Kihallgatási Alkuk
+- Feltételek: Érdemi, terhelő információ a felettesekről, raktárak/laborok helyének átadása vagy a felderítés érdemi segítése esetén mérlegelhető.
+- Jóváhagyási kötelezettség: Saját hatáskörben nem köthető alku — a ZERO és/vagy az illetékes hatóság/ügyészség jóváhagyása kötelező.
+- Hitelesség ellenőrzése: Csak ellenőrzött, tényleges eredményre vezető információ esetén érvényes; hamis információ esetén az alku semmis.`
       },
       {
         id: 'bo-tananyag',
         category: 'Alosztályok',
         title: 'BO tananyag',
-        subtitle: 'Bevetési Osztály tananyag',
-        content: 'Ide kerül a Bevetési Osztály (BO) tananyag szövege.'
-      },
-      {
-        id: 'bto-tananyag',
-        category: 'Alosztályok',
-        title: 'BTO tananyag',
-        subtitle: 'Bűnügyi Technikai Osztály tananyag',
-        content: 'Ide kerül a Bűnügyi Technikai Osztály (BTO) tananyag szövege.'
+        subtitle: 'NNI — Bevetési Osztály (BO) Bevetési és Taktikai Működési Szabályzat',
+        plainText: `NNI — Bevetési Osztály (BO)
+Bevetési és Taktikai Működési Szabályzat
+
+1. Működési Modell és Riasztási Rend (Kettős Szerepkör)
+A BO riasztásos alapon működő taktikai csapásmérő komponens, amelynek tagjai aktív NNI nyomozók.
+- Alapállapot (BRAVO): Riasztáson kívül civil ruhás nyomozóként végzik a napi feladatokat.
+- Riasztás és Átállás („Öltözés és Go”): Kiemelt kockázatú műveletkor megszakítják a civil tevékenységet, bevonulnak a központba, felveszik a taktikai felszerelést, átülnek a bevetési járművekbe, és DELTA egységként vonulnak.
+- Bevetés Utáni Visszaállás: A művelet és a helyszínátadás után visszavonulnak a központba, leadják a taktikai felszerelést és nagykaliberű fegyverzetet, majd visszaállnak civil nyomozói szolgálatba.
+
+2. Rádiózás, Hívójelek és Parancsnoki Lánc
+2.1 Egységjelzések bevetés alatt: BRAVO-ról DELTA-ra vált + a jármű rendszámának utolsó két karaktere (pl. NNI-042 -> DELTA-42 / D-42). Rajtaütés előtt a gyülekezési ponton 4 fős behatoló csoportokra (ALPHA, BRAVO, CHARLIE + 1–4) oszlanak.
+2.2 Kötelező rádióforgalmazás riasztáskor: Riasztás nyugtázása, DELTA egység megalakulása, pozíció/behatolás jelentése, valamint „Helyszín tiszta” és visszaállás bejelentése.
+2.3 Terepi parancsnoki lánc: A behatolástól a „Helyszín tiszta” jelentésig kizárólag a BO parancsnok (Tactical Commander) irányítja a műveleti zónát; a civil nyomozók a külső zónában maradnak.
+
+3. Taktikai Felszerelés, Fegyverzet és Járműhasználat
+3.1 Kötelező felszerelés: Nehéz ballisztikai mellény (Plate Carrier), taktikai sisak, rejtett headset, balaklava; engedélyezett nagykaliberű fegyver (M4, MP5, taktikai sörétes), maroklőfegyver, Taser, Flashbang, füstgránát, faltörő kos, feszítővas és Tourniquet. Taktikai öltözetben és nagykaliberű fegyverrel csak aktív riasztás vagy gyakorlat alatt szabad közterületen lenni.
+3.2 Járművek és konvoj: Tervezett rajtaütés előtt legalább 2–3 sarokkal korábban fény- és hangjelzés lekapcsolása kötelező. Konvojrend: felvezető (Point) -> csapatszállító / védett jármű -> záró (Rear Guard); előzni vagy szétszakítani tilos.
+
+4. Épületbehatolás és Zárt Téri Harcászat
+4.1 Csoportbeosztás (4 fős raj): 1-es ember (Breacher/Point: ajtónyitás, pajzs), 2-es és 3-as ember (Entry: sarkok, holtterek tisztítása), 4-es ember (Rear Guard: folyosók, hátvéd).
+4.2 Behatolás és kommunikáció: Hátsó kijáratok/ablakok/tetők lezárása, Flashbang („Villanó!”), ajtónyílásban („halálzóna”) nem állunk meg. Több csoport esetén csoportnév + sorszám (pl. „ALPHA-1”, „BRAVO-4”), minden átvizsgált szoba után „Tiszta!”.
+
+5. Túszmentési Protokoll
+- Izoláció és megfigyelés: Hermetikus lezárás, AIR és magaslatok folyamatos jelentése.
+- Beavatkozási küszöb: Túsz megsebesítése/kivégzése, tárgyalás összeomlása közvetlen kivégzési fenyegetéssel, vagy robbantás/kitörés előkészülete esetén azonnali dinamikus túszmentés.
+- Evakuálás: Semlegesítés után túszok ellenőrzése, majd taktikai fedezet mellett OMSZ-hez kísérése.
+
+6. Kiemelt Rab- és Tanúkísérés
+- Előre kijelölt elsődleges és tartalék útvonalak, szűk/könnyen eltorlaszolható szakaszok kerülése.
+- Támadás esetén a páncélozott járművek SOHA nem állnak meg a tűzzónában — áttörés/kitolatás, zárótűz és azonnali erősítéskérés.
+
+7. Fegyverhasználati Szabályzat és Harctéri Ellátás
+7.1 Tűzharc protokoll: Ha nincs azonnali életveszély, hangos felszólítás („NNI Bevetési Osztály! Fegyvert eldobni, kezeket tarkóra!”). Éles tűz csak közvetlen élet- vagy súlyos testi épséget fenyegető támadás ellen; figyelmeztető lövés, fegyvertelen menekülő hátbalövése, vak tüzelés és csapattársakat veszélyeztető kereszttűz tilos.
+7.2 Sebesültellátás: 1) Nyílt tűzvonalban nem látunk el — fedezékbe húzás; 2) Tourniquet felhelyezése, stabilizálás; 3) MEDEVAC és átadás az OMSZ-nek.
+
+8. Identitásvédelem (OPSEC), Elfogás és Helyszínátadás
+8.1 Identitásvédelem: Bevetésen kötelező a balaklava, és gyanúsítottak közelében / akció alatt csak taktikai hívójel használható, valódi név nem.
+8.2 Elfogás és bűnjelek: Két operátor biztosítja az elfogottat, átnézi, majd átadja a BRAVO-nak. A bűnjelekhez (kivéve közvetlen veszély) a BO nem nyúl, őrzi a helyszínt a CHARLIE (BTO) érkezéséig.`
       },
       {
         id: 'tusztargyalas',
         category: 'Egyéb vizsgaköteles dolgok',
         title: 'Túsztárgyalás',
-        subtitle: 'Túsztárgyalási Szabályzat és Protokoll',
-        content: 'Ide kerül a Túsztárgyalási Szabályzat és Protokoll szövege.'
+        subtitle: 'NNI — Túsztárgyalási Szabályzat és Protokoll',
+        plainText: `NNI — Túsztárgyalási Szabályzat és Protokoll
+
+1. A Túsztárgyaló Szerepköre és Parancsnoki Lánc
+Képzett KNYF (BRAVO) nyomozó látja el; fő cél az emberi élet védelme és a vérontás nélküli lezárás.
+- A tárgyaló nem hoz önálló taktikai/vezetési döntést; büntetlenséget, pénzt vagy szabad elvonulást a ZERO jóváhagyása nélkül nem ígérhet.
+- Munkamegosztás a DELTA és AIR egységekkel: információátadás (létszám, fegyverzet, állapot, elhelyezkedés), miközben elfoglalják a pozíciókat.
+- Másodtiszt (Coach/Scribe): jegyzetel, időt figyel, rádiózik a ZERO és DELTA felé.
+
+2. Helyszíni Felállás, Kordonrend és Tárgyalói Pozíció
+- Külső kordon (Cold Zone): PD zárja le, forgalomterelés, bámészkodók és média kamerái távol tartása.
+- Belső kordon (Hot Zone): Csak DELTA operátorok és a kijelölt tárgyaló; szirénák/villogók érkezéskor lekapcsolandók.
+- Pozíció: 1) Telefon/rádió fedezékből; 2) Élőszavas tárgyalás mellényben, fedezék/pajzs mögül. SOHA nem lép be egyedül, fegyvertelenül, és SOHA nem ajánlja fel magát cseretúszként.
+
+3. A Tárgyalás 5 Lépéses Menete
+3.1 1. Fázis — Kapcsolatfelvétel és bemutatkozás: Nyugodt hangnem, keresztnév használata, zajcsökkentés (egyetlen szóvivő).
+3.2 2. Fázis — Helyzetfelmérés és életjel: Túszok száma és állapota, elkövetők száma és fegyverzete, életjel ellenőrzése.
+3.3 3. Fázis — Időnyerés és de-eszkaláció: Az idő a rendvédelemnek dolgozik; ultimátumok esetén figyelemelterelés, részkérdések.
+3.4 4. Fázis — Követelések és alkudozás: „Valamit valamiért” elv — engedmény csak ellenszolgáltatásért (túszelengedés, fegyverátadás).
+3.5 5. Fázis — Lezárás: Békés megadás vagy átadás a DELTA egységeknek.
+
+4. Pszichológiai és Kommunikációs Technikák
+- Tükrözés (Mirroring): utolsó 2–3 szó visszakérdezése.
+- Címkézés (Labeling): ítélkezésmentes érzelmek megnevezése.
+- „Én” és „Mi” üzenetek a vádló „Te/Ti” helyett.
+- Tiltott szó: SOHA ne mondj nyers „NEM”-et — helyette parancsnoki egyeztetésre hivatkozás.
+- Hitelesség: hazugság (pl. kordon letagadása) azonnali bizalomvesztést okoz.
+
+5. Követelések Kezelése (ZERO jóváhagyással)
+5.1 Teljesíthető: víz/élelem/gyógyszer/kötszer (csak túszért cserébe); külső fény/hang vagy belső egységek kis hátrébb vonása; menekülő jármű/szabad elvonulás csak akkor, ha MINDEN túsz sértetlenül kint marad (utána BRAVO/AIR követés vagy útzár).
+5.2 Tiltott: fegyver/lőszer/robbanóanyag, alkohol/kábítószer, rendvédelmi cseretúsz, túsz elvitele a menekülő járműben.
+
+6. Életjel Ellenőrzése
+- Vizuális életjel (ablak/ajtó, fedezékből), hangalapú életjel (ellenőrző kérdés), sérült túsz azonnali kiengedése és OMSZ-nek adása.
+
+7. Békés Megadás Koreográfiája
+1) Fegyverek földre, sarokba rúgva; 2) Kezek magasan a fej fölött, szétnyitott ujjakkal; 3) Egyenként, lassan kilépés; 4) Előre 5 lépés, háttal fordulás, térdelés, hasra fekvés, kezek hátra; 5) DELTA bilincselés, átvizsgálás, épületbiztosítás és túszmentés.
+
+8. Tárgyalás Megszakítása és Átadás a DELTA-nak
+Túsz sérelme/kivégzése, közvetlen kivégzési fenyegetés/visszaszámlálás, robbantás/kitörés előkészülete vagy tartós kommunikációs megszakadás esetén a tárgyaló azonnal visszavonul fedezékbe, és átadja a terepet a DELTA-nak.
+
+9. Rádiózási Protokoll Túszejtéskor
+Tömör, pontos jelentések a tárgyalás kezdetéről, a ZERO-nak továbbított követelésekről, a DELTA felé jelzett megadásról/tűzszünetről, illetve a megszakadásról.`
       },
       {
         id: 'repules',
         category: 'Egyéb vizsgaköteles dolgok',
         title: 'Repülés',
-        subtitle: 'Repülési Tananyag és Szabályzat',
-        content: 'Ide kerül a Repülési Tananyag és Szabályzat szövege.'
+        subtitle: 'NNI — Légi Támogató Egység (AIR) Szakmai Tananyag és Pilóta Szabályzat (SOP)',
+        plainText: `NNI — Légi Támogató Egység (AIR)
+Szakmai Tananyag és Pilóta Szabályzat (SOP)
+
+1. Képzési Rendszer és Jogosultsági Szintek
+1.1 Alapfokú helikopteres szakvizsga (Police Maverick: AA-AA-35 -> AIR-35, AA-AA-36 -> AIR-36): Legalább Törzsőrmester rendfokozat, tiszta előélet, elméleti és gyakorlati vizsga. Feladat: üldözések légi követése, rejtett magaslatú megfigyelés, területbiztosítás, mesterlövészek szállítása.
+1.2 BO taktikai továbbképzés (Raindance: AA-AA-39 -> AIR-39): Aktív BO tagság, alapvizsga + BO taktikai repülési vizsga. Feladat: DELTA deszant (kirakás/kivonás), alacsony lebegéses tetőre szállítás, kiemelt fogolyszállítás, tűz alatti evakuálás.
+
+2. Hívójelek, Legénység és Rádióforgalmazás
+- Hívójel: AIR + rendszám utolsó két számjegye (AIR-35, AIR-36, AIR-39).
+- PIC (Pilot in Command): repülés, manőverek, leszállóhelyek.
+- TFO (Tactical Flight Officer): rádió, reflektor, MDC, fotó/dokumentálás, éles parancsnál légi biztosítás.
+- Kötelező jelentések: felszállás, üldözéshez csatlakozás, bázisra térés / feloszlás.
+
+3. Repülésbiztonsági Előírások és Leszállási Protokoll
+- Felszállás előtt műszaki/üzemanyag-ellenőrzés és helipad környékének felmérése.
+- Lakott terület felett tilos a veszélyes/alacsony repülés, hidak alatti átrepülés, civilek/egységek feletti „húzás”.
+- Leszállás csak kijelölt helipadon, nagy nyílt terepen vagy biztosított lapostetőn; szűk utcában, autópályán, vezetékek/fák közelében tilos.
+- PD/OMSZ helikopter mellett magassági elkülönítés (NNI a felsőbb sávban).
+
+4. Alapfokú Légifeladatok (AIR-35, AIR-36)
+4.1 Üldözés támogatása: városrész, utca, irány, járműtípus/szín, járműváltás/gyalogos menekülés jelentése, hogy a földi BRAVO civil módon, biztonságosan követhessen.
+4.2 Rejtett megfigyelés: nagy magasság, lebegés (hover), időbélyeggel dokumentált fotók/adatok az aktához.
+4.3 Terület- és mesterlövész-biztosítás: környező tetők/útvonalak felmérése, mesterlövész-pár ki-/beemelése.
+
+5. Raindance Taktikai Pilóta (AIR-39)
+5.1 Csak éles BO művelethez vagy BO kiképzéshez, ZERO vagy BO vezetői jóváhagyással.
+5.2 LZ protokoll: Cold LZ (360° peremvédelem), Hot LZ (1–2 m stabil low hover); kiszállás csak „Kiszállás! / Go!” vezényszóra, farokrotor tilos, emelkedés „Gép tiszta, emelkedhetsz!” jelzésre.
+5.3 EXFIL és Officer Down: kivonás rajtaütés után, illetve mozgásképtelen egység gyors kimentése fedezőtűz/füst mellett kórházi helipadra.
+5.4 Gyakorlati vizsga: 1) 30 mp precíziós lebegés 1–2 m-en szűk tető felett; 2) DELTA raj kirakása + kitérő emelkedés 15 mp-en belül; 3) Éjszakai/korlátozott látási leszállás műszerekkel/reflektorral; 4) Tűz alatti kitérés és kényszerleszállás lakott területen kívül.
+
+6. Vészhelyzeti Eljárások
+- Földi tűz esetén emelkedés lőtávolon kívülre, kitérő manőver, TFO koordinátát ad a lövőkről.
+- Kritikus hiba / füstölő hajtómű esetén nem maradunk a város felett: MAYDAY + nyílt/lakatlan területen kényszerleszállás.
+- Szolgálat végén az NNI helipadon letéve, javítva, tankolva, leállítva.`
       },
       {
         id: 'btk',
         category: 'Hasznos linkek',
         title: 'BTK',
-        content: 'Ide kerül a BTK tartalma vagy hivatkozásai.'
+        subtitle: 'Külső hivatkozás: zizidev.hu/btk',
+        url: 'https://zizidev.hu/btk/',
+        plainText: 'A BTK menüpont a https://zizidev.hu/btk/ oldalra irányít.'
       },
       {
         id: 'bindek',
         category: 'Hasznos linkek',
         title: 'Bindek',
-        content: 'Ide kerülnek a Bindek.'
+        subtitle: 'NNI — Bindek és Felszólítási Protokoll (F8 Konzol)',
+        plainText: `NNI — Bindek és Felszólítási Protokoll
+
+1. Általános Tudnivalók és Használati Szabályok
+- Beállítás (F8 Konzol): bind [gomb] [parancs] (pl. num_1–num_5).
+- Törlés: unbind [gomb].
+- Flood / Spam tilos: két felszólítás között legalább 5–10 mp szünet.
+- Fedett művelet / civil beépülés közben NNI-s bind használata tilos a rajtaütés vagy igazoltatás megkezdéséig.
+
+2. Járműves Felszólítások (Megaphone – /m)
+2.1 Félreállásra felszólítás:
+bind [gomb] m Felszólítom az előttem haladó járművet, hogy azonnal húzódjon le az út jobb szélére, állítsa le a jármű motorját, és maradjon az autóban!
+2.2 Útadás megkülönböztető jelzéssel haladó járműnek:
+bind [gomb] m Felszólítom az előttem haladó járművet, hogy azonnal adjon helyet a megkülönböztető jelzéssel közlekedő járműnek!
+
+3. Gyalogos és Taktikai Felszólítások (Ordítás – /s)
+3.1 Földre fektetés és megadásra felszólítás:
+bind [gomb] s Nemzeti Nyomozó Iroda! Azonnal feküdjön a földre, és tegye a kezeit jól látható helyre a tarkójára!
+3.2 Műveleti terület és kordon biztosítása:
+bind [gomb] s Nemzeti Nyomozó Iroda! Hatósági műveleti terület, azonnal hagyja el a helyszínt és lépjen a kordon mögé!`
       },
       {
         id: 'segedlet',
         category: 'Aktaíráshoz',
         title: 'Segédlet',
-        subtitle: 'Akta segédlet',
-        content: 'Ide kerül az Akta segédlet szövege.'
-      },
-      {
-        id: 'fejlec',
-        category: 'Aktaíráshoz',
-        title: 'Fejléc',
-        subtitle: 'Akta Fejléc',
-        content: 'Ide kerül az Akta Fejléc szövege.'
+        subtitle: 'NNI — Aktakészítési Segédlet',
+        plainText: `NNI — Aktakészítési Segédlet
+
+1. Aktanyitási Engedély, Cél és Alapelvek
+- Engedély és nyitás: Aki aktát szeretne nyitni, először kérjen engedélyt a felső vezetőségtől (ZERO), és az ő jóváhagyásával / nyitásával indul el az ügy.
+- Mikor kötelező aktát nyitni? Szervezett bűnözés, fegyver- és kábítószer-kereskedelem, emberölés, zsarolás, illetve házkutatási/elfogatóparancs, fedett vásárlás vagy DELTA rajtaütés esetén.
+- Jóváhagyási feltétel: Formailag hibátlan, hivatalos fejléces, iktatószámos és egyértelmű bizonyítékokkal alátámasztott akta szükséges.
+
+2. Hivatalos Fejléc és Iktatószám
+- Kizárólag Google Docs-ban készül, „a link birtokában bárki” megosztással, a hivatalos NNI fejléccel.
+- Iktatószámot a vezetőségtől (ZERO) kell kérni az induláskor, és változtatás nélkül beírni az Iktatószám mezőbe.
+- Az akta elindításakor azonnal be kell küldeni a Discord #akták csatornába.
+
+3. A Nyomozati Akta Felépítése
+- Hivatalos fejléc blokk (Ügy megnevezése/fedőneve, Iktatószám, Nyitás dátuma, Vezető nyomozó(k), Állapot).
+- 1. Személyi és járműprofilok (MDC adatok).
+- 2. Kapcsolati háló és bűnszervezeti háttér.
+- 3. Kronologikus eseménynapló ([Dátum – Óra:Perc]).
+- 4. Vizuális és technikai bizonyítékok (időbélyeges fotók/videók, lehallgatás, GPS, BTO jelentések, jelölt pénz).
+- 5. Vezetőségi indítvány / kérelem (ZERO részére).
+
+4. Minőségi Követelmények
+- Képek közvetlenül a dokumentumba beágyazva, olvasható méretben.
+- Maszkos elkövető csak több összekapcsoló bizonyíték (rendszám, hang, ruházat, BTO/telefonadat) alapján azonosítható.
+- Tárgyilagos, hivatalos stílus; szleng és személyes vélemény kerülendő.
+
+5. Benyújtás, Végrehajtás és Lezárás Menete
+1) Engedélykérés a ZERO-tól, iktatószám igénylése, Google Docs létrehozása a fejléccel.
+2) Azonnali Discord fórumbejegyzés az #akták csatornában ([Iktatószám] - [Akta címe] címmel és a Google Docs linkkel).
+3) Folyamatos dokumentálás ugyanabban a dokumentumban.
+4) Jóváhagyás kérése a bizonyítékok összeállása után.
+5) Rajtaütés / házkutatás / lefoglalás (BRAVO, DELTA, CHARLIE).
+6) Zárójelentés (elfogottak, bűnjelek, büntetések) és lezárás jelzése a vezetőségnek.
+7) Lezárt akta esetén — sikeres vagy sikertelen lezárás mellett is — a jól kidolgozott, időt és munkát belefektető akták készítői/közreműködői pluszban részesülnek.`
       }
     ];
 
-    let activeId = SECTIONS[0].id;
+    function blockHeader(num, title, lead = '') {
+      return `
+        <div class="border-b border-slate-800/90 pb-2.5">
+          <div class="flex items-baseline gap-2.5">
+            ${num ? `<span class="rounded bg-sky-500/15 px-2 py-0.5 text-xs font-bold text-sky-300 border border-sky-500/30">${num}</span>` : ''}
+            <h2 class="text-lg font-bold text-white sm:text-xl">${title}</h2>
+          </div>
+          ${lead ? `<p class="mt-1.5 text-sm text-slate-300">${lead}</p>` : ''}
+        </div>
+      `;
+    }
+
+    function cardBox(title, items, tone = 'slate') {
+      const tones = {
+        slate: 'border-slate-800 bg-slate-900/70',
+        sky: 'border-sky-500/30 bg-sky-950/20',
+        amber: 'border-amber-500/30 bg-amber-950/20',
+        rose: 'border-rose-500/30 bg-rose-950/20',
+        emerald: 'border-emerald-500/30 bg-emerald-950/20'
+      };
+      const titles = {
+        slate: 'text-sky-300',
+        sky: 'text-sky-300',
+        amber: 'text-amber-300',
+        rose: 'text-rose-300',
+        emerald: 'text-emerald-300'
+      };
+      return `
+        <div class="rounded-xl border p-4 ${tones[tone] || tones.slate}">
+          <div class="mb-2 text-xs font-bold uppercase tracking-wider ${titles[tone] || titles.slate}">${title}</div>
+          <ul class="space-y-1.5 text-sm text-slate-200">
+            ${items.map((i) => `<li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span><span>${i}</span></li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    function bindCard(tag, spoken, cmd) {
+      return `
+        <div class="rounded-xl border border-slate-800 bg-slate-900/75 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-bold text-white">${tag}</span>
+            <span class="rounded border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-300">F8 Bind</span>
+          </div>
+          <p class="text-xs text-slate-300"><strong class="text-slate-100">Elhangzó szöveg:</strong> „${spoken}”</p>
+          <pre class="overflow-x-auto rounded-lg border border-slate-800 bg-[#070b14] p-3 font-mono text-xs text-sky-300"><code>${cmd}</code></pre>
+        </div>
+      `;
+    }
+
+    function renderRichContent(id) {
+      if (id === 'altalanos-tananyag') {
+        return `
+          <div class="space-y-7">
+            <div class="rounded-xl border border-sky-500/30 bg-sky-950/25 p-4">
+              <div class="text-xs font-bold uppercase tracking-widest text-sky-400">Központi Nyomozó Főosztály (KNYF)</div>
+              <p class="mt-1 text-sm text-slate-200">Szakmai Tananyag és Működési Szabályzat — operatív, civil ruhás nyomozói alapelvek, rádiózás, társszervi együttműködés és eljárásrend.</p>
+            </div>
+
+            <section class="space-y-3">
+              ${blockHeader('1.', 'Bevezető: Kik vagyunk, és mik NEM vagyunk?', 'A KNYF az NNI operatív, civil ruhás magja. Fő feladatunk a szervezett bűnözés, a fegyver- és kábítószer-kereskedelem, az emberölések és a súlyos bűnszervezetek felderítése.')}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('MI NEM VAGYUNK HAGYOMÁNYOS RENDŐRSÉG!', [
+                  '<strong>NEM</strong> állítunk félre autókat törött indexlámpa vagy gyorshajtás miatt.',
+                  '<strong>NEM</strong> igazoltatunk véletlenszerűen civileket az utcán ok nélkül.',
+                  '<strong>NEM</strong> osztunk közlekedési bírságokat és csekkeket.',
+                  '<strong>NEM</strong> reagálunk bolti lopásokra, kisebb koccanásokra vagy kocsmai verekedésekre (kivéve, ha lőfegyver is érintett).'
+                ], 'rose')}
+                ${cardBox('A NYOMOZÓI MUNKAVÉGZÉS ALAPJA', [
+                  'Rejtve, civilben, észrevétlenül dolgozunk.',
+                  'A nyomozó a háttérből irányít, és az elméjét használja a fegyvere helyett.',
+                  'A titoktartás és a feltűnésmentes munkavégzés a túlélésünk záloga.'
+                ], 'sky')}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('2.', 'Megjelenés, Felszerelés és Jelvényhasználat')}
+              <div class="grid gap-3 md:grid-cols-3">
+                ${cardBox('Dress Code', [
+                  'Hivatalos eljárásokon, kihallgatásokon és sajtótájékoztatón a jelvény viselése elvárt.',
+                  'Célzott beépülésnél (gettó, klub) a környezetnek megfelelő utcai ruházat viselendő.',
+                  'Taktikai felszerelés (rohamsisak, vastag mellény) utcán tilos — csak BO használja (kivéve külön utasítás).'
+                ])}
+                ${cardBox('Jelvény és Azonosítás', [
+                  'Civil ruhában rejtve hordandó (zsebben, belső övön).',
+                  'Intézkedés vagy letartóztatás megkezdésekor kötelező felmutatni vagy jól láthatóan (nyakba/külső övre) tenni.'
+                ])}
+                ${cardBox('Fegyverviselés', [
+                  'Szolgálati maroklőfegyvert rejtve kell viselni (zakó alatt, tokban).',
+                  'Nagykaliberű fegyver (gépkarabély, sörétes) utcán kézben vagy háton nem viselhető — csak utasításra alkalmazható.'
+                ])}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('3.', 'Gépjárműhasználat és Járőrözés')}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('3.1 Civil (Jelöletlen) Autók', [
+                  'Kizárólag jelöletlen, sötétített ablakos civil autókat használunk.',
+                  'Rejtett villogó/sziréna <strong>KIZÁRÓLAG</strong> vészhelyzetben, erősítésre vonulva vagy konkrét elfogásnál használható.',
+                  'Piros lámpán indokolatlan átszirénázás szigorúan tilos.'
+                ], 'amber')}
+                ${cardBox('3.2 Nyomozói Járőrözés (Cruising)', [
+                  'Lassú, cél nélkülinek tűnő civil autós haladás hivatalos nyomozói járőrözés.',
+                  'Gyanús alakok és bandaterületek vizuális megfigyelése.',
+                  'Kábítószer-átadások és gyanús találkozók kiszúrása mellékutcákban/sikátorokban.',
+                  'Körözött járművek vizuális azonosítása lebukás nélkül.'
+                ], 'sky')}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('4.', 'Rádiózás és Egységek Alakítása', 'Katonai pontosságú, rövid és tárgyilagos forgalmazás. A hívójel: [Alosztály betűjele] + [Rendszám utolsó 2 karaktere].')}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('4.1 Egységjelek és Példa', [
+                  '<strong>ZERO:</strong> Főosztályvezetés, Parancsnokság (döntéshozók).',
+                  '<strong>BRAVO:</strong> KNYF (civil ruhás nyomozók).',
+                  '<strong>CHARLIE:</strong> BTO (Bűnügyi Technikai Osztály / helyszínelők).',
+                  '<strong>DELTA:</strong> BO (Bevetési Osztály / taktikai egység).',
+                  '<strong>AIR:</strong> Légi egység / helikopter.',
+                  '<strong>Példa:</strong> „NKI-073” rendszámú autóban két BRAVO nyomozó &rarr; <strong>BRAVO-73 / B-73</strong>.'
+                ], 'sky')}
+                ${cardBox('4.2 Kötelező Jelentések', [
+                  '<strong>Szolgálat:</strong> Csak név és rendfokozat („Kovács Százados felveszi a szolgálatot, szép napot.”).',
+                  '<strong>Megalakulás:</strong> Hívójel, tagok, feladat („BRAVO-73 megalakul. Tagjai: Kovács Százados, Szabó Főhadnagy...”).',
+                  '<strong>Inaktivitás:</strong> „BRAVO-73 járműkarbantartás miatt 10 percig nem elérhető.”',
+                  '<strong>Kiszállás / beépülés:</strong> Veszélyes/forgalmas helyen azonnal jelenteni kell a kiszállást és a rádiócsend/szünetelés tényét.'
+                ])}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('5.', 'Együttműködés a Társosztályokkal')}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('5.1 Bűnügyi Technikai Osztály (CHARLIE / BTO)', [
+                  'A nyomozó <strong>SOHA</strong> nem végzi el a helyszínelők munkáját.',
+                  'Külső és belső kordon felállítása, majd szigorúan a kordonon kívül maradás.',
+                  'Briefing a CHARLIE egységnek, majd a jelentések (ujjlenyomat, DNS, szakvélemény) alapján az akta folytatása.'
+                ])}
+                ${cardBox('5.2 Bevetési Osztály (DELTA / BO)', [
+                  'A KNYF az agy, a BO az izom.',
+                  'BRAVO felderít (fotók, alaprajz, fegyveresek becsült száma); a rajtaütésnél a nyomozók hátul maradnak.',
+                  'Csak „Helyszín tiszta” jelzés után lépnek be civil ruhában lefoglalni és kihallgatni.'
+                ], 'sky')}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('6.–8.', 'Nyomozati Protokollok, Elfogás, Bűnjelek és Fegyverhasználat')}
+              <div class="grid gap-3 md:grid-cols-3">
+                ${cardBox('6. MDC, Informátor, Megfigyelés', [
+                  'MDC-lekérdezés kötelező intézkedés előtt; parancskérelemhez bizonyíték és vezetőségi jóváhagyás kell.',
+                  'Informátorok zárt/rejtett helyen vagy autóban; fedett vásárláshoz engedély és jelölt pénz dokumentálása kell.',
+                  'Megfigyelés szomszédos utcából/takarásból — cél a bizonyíték, nem a hősködés.'
+                ])}
+                ${cardBox('7. Elfogás és Bűnjelek', [
+                  'Bilincseléskor azonnal ismertetni kell a jogokat és a pontos bűncselekményt/paragrafust.',
+                  'Gyanúsítottat civil autó anyósülésére ültetni tilos.',
+                  'BTO hiányában kesztyűben, sorszámozott tasakba zárva azonnal bevételezni kell — csomagtartóban nem maradhat.'
+                ])}
+                ${cardBox('8. Fegyverhasználat', [
+                  'Lőfegyver csak közvetlen életveszély elhárítására; figyelmeztető lövés tilos.',
+                  'Tűzharcban fedezék, civilek kimentése és azonnali BO erősítéskérés rádión — egyedül nincs frontális roham túlerő ellen.'
+                ], 'rose')}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('9.–13.', 'OPSEC, Különleges Eszközök, Akták, Vészhelyzet és Alkuk')}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('9. OPSEC és Titoktartás', [
+                  'Civilben csak fülhallgatóval/headsettel szabad rádiózni; nyilvános helyen kerülendő a hangos zsargon.',
+                  'Bizalmas adatokat, aktákat, informátorokat tilos megosztani az érintetlen külsősökkel.',
+                  'Szolgálaton kívül és fedett akció alatt nincs hivatalos hívójelhasználat, civil autók cserélendők.'
+                ], 'sky')}
+                ${cardBox('10. Különleges Operatív Technikák', [
+                  '<strong>GPS nyomkövető:</strong> Csak megalapozott gyanúval, észrevétlenül, kamerákon/tanúkon kívül, aktázva.',
+                  '<strong>Poloska / hangrögzítő:</strong> Csak sértetlen felvétel és pontos dokumentálás mellett.',
+                  '<strong>Fedett vásárlás:</strong> Előzetes ZERO engedély, jelölt pénz rögzítése, legalább 2 rejtett BRAVO biztosító; kódjelre csapnak le a biztosítók és a DELTA.'
+                ])}
+                ${cardBox('11.–12. Akták és Vészhelyzet', [
+                  '<strong>Akta:</strong> Személyi/járműprofilok, kapcsolati háló, időbélyeges bizonyítékok, eseménynapló; bizonyítéklánc megszakíthatatlan.',
+                  '<strong>Vészhelyzet:</strong> Kockázatos helyzet előtt jeladó és előzetes jelentés; elrablásnál túlélés és vészjelzés/kódmondat; mentés ZERO készültséggel, DELTA és AIR bevonásával.'
+                ])}
+                ${cardBox('13. Speciális Kihallgatási Alkuk', [
+                  'Érdemi terhelő vallomás, raktár/labor átadása vagy felderítés segítése esetén mérlegelhető.',
+                  'Önhatalmú alku <strong>TILOS</strong> — ZERO és/vagy illetékes hatóság/ügyészség jóváhagyása kötelező.',
+                  'Csak ellenőrzött, eredményre vezető infónál érvényes; hamis infónál semmis.'
+                ], 'amber')}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      if (id === 'bo-tananyag') {
+        return `
+          <div class="space-y-7">
+            <div class="rounded-xl border border-sky-500/30 bg-sky-950/25 p-4">
+              <div class="text-xs font-bold uppercase tracking-widest text-sky-400">Bevetési Osztály (BO)</div>
+              <p class="mt-1 text-sm text-slate-200">Bevetési és Taktikai Működési Szabályzat — riasztásos taktikai csapásmérő egység (DELTA) eljárásrendje.</p>
+            </div>
+
+            <section class="space-y-3">
+              ${blockHeader('1.', 'Működési Modell és Riasztási Rend (Kettős Szerepkör)')}
+              <div class="grid gap-3 md:grid-cols-3">
+                ${cardBox('Alapállapot (BRAVO)', ['Riasztáson kívül a BO tagjai aktív civil ruhás nyomozóként végzik a napi feladataikat.'])}
+                ${cardBox('Riasztás — „Öltözés és Go”', ['Kiemelt kockázatú műveletnél megszakítják a civil munkát, bevonulnak, felveszik a taktikai felszerelést, és DELTA egységként vonulnak.'], 'sky')}
+                ${cardBox('Bevetés Utáni Visszaállás', ['A művelet és helyszínátadás után leadják a taktikai felszerelést és nagykaliberű fegyverzetet, majd visszaállnak civil szolgálatba.'])}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('2.', 'Rádiózás, Hívójelek és Parancsnoki Lánc')}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('2.1–2.2 Egységjelek és Rádiózás', [
+                  'Vonuláskor: <strong>DELTA</strong> + rendszám utolsó 2 karaktere (pl. NNI-042 &rarr; <strong>DELTA-42 / D-42</strong>).',
+                  'Rajtaütés előtt a gyülekezési ponton 4 fős behatoló csoportokra (<strong>ALPHA, BRAVO, CHARLIE + 1–4</strong>) oszlanak.',
+                  'Kötelező jelentések: riasztás nyugtázása, DELTA megalakulása, pozíció/behatolás, valamint „Helyszín tiszta” és visszaállás.'
+                ], 'sky')}
+                ${cardBox('2.3 Terepi Parancsnoki Lánc', [
+                  'A behatolástól a „Helyszín tiszta” jelentésig kizárólag a kijelölt <strong>BO parancsnok (Tactical Commander)</strong> irányítja a műveleti zónát.',
+                  'Civil nyomozók a behatolás alatt a külső zónában maradnak.'
+                ])}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('3.', 'Taktikai Felszerelés, Fegyverzet és Járműhasználat')}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('3.1 Kötelező Felszerelés', [
+                  'Nehéz ballisztikai mellény (Plate Carrier), taktikai sisak, rejtett headset, <strong>balaklava</strong>.',
+                  'Nagykaliberű fegyver (M4, MP5, taktikai sörétes), maroklőfegyver, Taser, Flashbang, füstgránát, faltörő kos, feszítővas, Tourniquet.',
+                  'Csak aktív riasztás vagy gyakorlat alatt viselhető közterületen; lefújáskor azonnal le kell adni.'
+                ], 'amber')}
+                ${cardBox('3.2 Járművek és Konvoj Protokoll', [
+                  'Tervezett rajtaütés előtt legalább <strong>2–3 sarokkal</strong> korábban fény- és hangjelzés lekapcsolása kötelező.',
+                  'Konvoj: felvezető (Point) &rarr; csapatszállító/védett &rarr; záró (Rear Guard). Előzni vagy szétszakítani tilos.'
+                ])}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('4.–6.', 'Épületbehatolás, Túszmentés és Kiemelt Kísérés')}
+              <div class="grid gap-3 md:grid-cols-3">
+                ${cardBox('4. Épületbehatolás', [
+                  '<strong>1-es:</strong> Breacher/Point (ajtó, pajzs).',
+                  '<strong>2–3-as:</strong> Entry (sarkok, holtterek).',
+                  '<strong>4-es:</strong> Rear Guard (folyosók, hátvéd).',
+                  'Hátsó kijáratok/ablakok/tetők lezárva, Flashbang („Villanó!”), ajtónyílásban („halálzóna”) nem állunk meg, csoportszámos kommunikáció, minden szoba után „Tiszta!”'
+                ], 'sky')}
+                ${cardBox('5. Túszmentési Protokoll', [
+                  'Hermetikus lezárás, AIR és magaslatok megfigyelése.',
+                  'Azonnali dinamikus behatolás: túsz sebesítése/kivégzése, tárgyalás összeomlása kivégzési fenyegetéssel, vagy robbantás/kitörés előkészülete esetén.',
+                  'Semlegesítés után túszok ellenőrzése és OMSZ-hez kísérése.'
+                ])}
+                ${cardBox('6. Rab- és Tanúkísérés', [
+                  'Előre kijelölt elsődleges és tartalék útvonal; szűk/könnyen eltorlaszolható szakaszok kerülése.',
+                  'Támadás esetén a páncélozott járművek <strong>SOHA</strong> nem állnak meg a tűzzónában — áttörés/kitolatás, zárótűz, erősítéskérés.'
+                ], 'rose')}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('7.–8.', 'Fegyverhasználat, Sebesültellátás és OPSEC')}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('7. Fegyverhasználat és Sebesültellátás', [
+                  'Felszólítás (ha nincs azonnali életveszély): <em>„NNI Bevetési Osztály! Fegyvert eldobni, kezeket tarkóra!”</em>',
+                  'Tilos: figyelmeztető lövés, fegyvertelen menekülő hátbalövése, vak tüzelés, csapattársakat veszélyeztető kereszttűz.',
+                  'Sebesültet nyílt tűzvonalban nem látunk el &rarr; fedezékbe húzás &rarr; Tourniquet &rarr; MEDEVAC (OMSZ).'
+                ], 'rose')}
+                ${cardBox('8. Identitásvédelem, Elfogás és Bűnjelek', [
+                  'Bevetésen kötelező a balaklava; akcióban/gyanúsítottak közelében csak taktikai hívójel használható.',
+                  'Elfogottat két operátor biztosítja, átnézi, majd átadja a BRAVO-nak.',
+                  'Bűnjelekhez (kivéve közvetlen veszély) a BO nem nyúl, őrzi a helyszínt a CHARLIE (BTO) érkezéséig.'
+                ], 'sky')}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      if (id === 'tusztargyalas') {
+        return `
+          <div class="space-y-7">
+            <div class="rounded-xl border border-sky-500/30 bg-sky-950/25 p-4">
+              <div class="text-xs font-bold uppercase tracking-widest text-sky-400">Túsztárgyalási Szabályzat és Protokoll</div>
+              <p class="mt-1 text-sm text-slate-200">Elsődleges cél az emberi élet megóvása és a helyzet vérontás nélküli lezárása. Tárgyalói feladatot vizsgázott BRAVO nyomozó lát el.</p>
+            </div>
+
+            <section class="space-y-3">
+              ${blockHeader('1.–2.', 'Parancsnoki Lánc, Kordonrend és Tárgyalói Pozíció')}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('1. Szerepek és Parancsnokság', [
+                  'A tárgyaló nem hoz önálló taktikai/vezetési döntést; büntetlenséget, pénzt vagy szabad elvonulást a <strong>ZERO</strong> jóváhagyása nélkül nem ígérhet.',
+                  'Folyamatos információátadás a ZERO és DELTA felé; DELTA és AIR felveszi a pozíciókat.',
+                  'Másodtiszt (Coach/Scribe): követelések jegyzetelése, időfigyelés, rádiókapcsolat.'
+                ], 'sky')}
+                ${cardBox('2. Kordon és Tárgyalói Védelem', [
+                  '<strong>Cold Zone (külső):</strong> PD zárja le, forgalomterelés, bámészkodók és média kamerái távol tartása.',
+                  '<strong>Hot Zone (belső):</strong> Csak DELTA és kijelölt tárgyaló; szirénák/villogók érkezéskor lekapcsolandók.',
+                  '<strong>Pozíció:</strong> 1) Telefon/rádió fedezékből; 2) Élőszavas tárgyalás mellényben, fedezék/pajzs mögül. SOHA nem lép be egyedül, fegyvertelenül, és SOHA nem ajánlja fel magát cseretúszként.'
+                ], 'amber')}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('3.–4.', 'A Tárgyalás 5 Lépése és Pszichológiai Technikák')}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('3. Az 5 Fázis', [
+                  '<strong>1. Kapcsolatfelvétel:</strong> Nyugodt hangnem, keresztnév, egyetlen szóvivő/zajcsökkentés.',
+                  '<strong>2. Helyzetfelmérés:</strong> Túszok száma/állapota, elkövetők száma/fegyverzete, életjel.',
+                  '<strong>3. Időnyerés és de-eszkaláció:</strong> Az idő nekünk dolgozik; ultimátumnál figyelemelterelés.',
+                  '<strong>4. Követelések és alkudozás:</strong> „Valamit valamiért” elv.',
+                  '<strong>5. Lezárás:</strong> Békés megadás vagy átadás a DELTA-nak.'
+                ], 'sky')}
+                ${cardBox('4. Kommunikációs Technikák', [
+                  '<strong>Mirroring:</strong> Utolsó 2–3 szó visszakérdezése.',
+                  '<strong>Labeling:</strong> Érzelmek ítélkezésmentes megnevezése.',
+                  '<strong>„Én” / „Mi” üzenetek</strong> a vádló „Te/Ti” helyett.',
+                  '<strong>Tiltott szó:</strong> SOHA ne mondj nyers „NEM”-et &rarr; parancsnoki egyeztetésre hivatkozás.',
+                  '<strong>Hitelesség:</strong> Hazugság (pl. kordon letagadása) azonnal rombolja a bizalmat.'
+                ], 'emerald')}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('5.–6.', 'Követelések Kezelése és Életjel Ellenőrzése')}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('5.1 Teljesíthető (ZERO jóváhagyással)', [
+                  'Víz, élelem, gyógyszer, kötszer — <strong>csak túszelengedésért cserébe</strong>.',
+                  'Külső fény/hang vagy belső egységek kis hátrébb vonása.',
+                  'Menekülő jármű / szabad elvonulás csak akkor, ha <strong>MINDEN túsz</strong> sértetlenül kint marad (utána BRAVO/AIR követés vagy útzár).'
+                ], 'emerald')}
+                ${cardBox('5.2 Tiltott (SOHA nem teljesíthető) & 6. Életjel', [
+                  '<strong>Tiltott:</strong> Éles fegyver/lőszer/robbanóanyag, alkohol/kábítószer, rendvédelmi cseretúsz, túsz elvitele a járműben.',
+                  '<strong>Életjel:</strong> Vizuális (ablak/ajtó, fedezékből), hangalapú (ellenőrző kérdés), sérült túsz azonnali kiengedése és OMSZ-nek adása.'
+                ], 'rose')}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('7.–9.', 'Megadás Koreográfiája, Megszakítás és Rádiózás')}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('7. Békés Megadás Lépései', [
+                  '<strong>1.</strong> Fegyverek földre, sarokba rúgva.',
+                  '<strong>2.</strong> Kezek magasan a fej fölött, szétnyitott ujjakkal.',
+                  '<strong>3.</strong> Egyenként, lassan kilépés (egyszerre csak 1 fő).',
+                  '<strong>4.</strong> Előre 5 lépés, háttal fordulás, térdelés, hasra fekvés, kezek hátra.',
+                  '<strong>5.</strong> DELTA bilincselés, átvizsgálás, épületbiztosítás és túszmentés.'
+                ], 'sky')}
+                ${cardBox('8.–9. Megszakítás és Rádiózás', [
+                  'Túsz sérelme/kivégzése, közvetlen kivégzési fenyegetés/visszaszámlálás, robbantás/kitörés előkészülete vagy tartós némaság esetén azonnali visszavonulás fedezékbe és átadás a DELTA-nak.',
+                  'Rádiózás: rövid, pontos jelentések a kezdetről, a ZERO-nak továbbított követelésekről, a DELTA-nak jelzett megadásról/tűzszünetről, illetve a megszakadásról.'
+                ], 'amber')}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      if (id === 'repules') {
+        return `
+          <div class="space-y-7">
+            <div class="rounded-xl border border-sky-500/30 bg-sky-950/25 p-4">
+              <div class="text-xs font-bold uppercase tracking-widest text-sky-400">Légi Támogató Egység (AIR)</div>
+              <p class="mt-1 text-sm text-slate-200">Szakmai Tananyag és Pilóta Szabályzat (SOP) — alapfokú helikopteres és BO taktikai pilóta eljárásrend.</p>
+            </div>
+
+            <section class="space-y-3">
+              ${blockHeader('1.–2.', 'Jogosultsági Szintek, Hívójelek és Személyzet')}
+              <div class="overflow-x-auto rounded-xl border border-slate-800">
+                <table class="w-full text-left text-sm">
+                  <thead class="bg-slate-900/90 text-xs uppercase tracking-wider text-sky-300">
+                    <tr>
+                      <th class="px-4 py-3">Járműtípus</th>
+                      <th class="px-4 py-3">Rendszám</th>
+                      <th class="px-4 py-3">Hívójel</th>
+                      <th class="px-4 py-3">Jogosultság / Feltétel</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800 bg-[#0b1120] text-slate-200">
+                    <tr>
+                      <td class="px-4 py-3 font-medium">Police Maverick</td>
+                      <td class="px-4 py-3 font-mono text-xs">AA-AA-35</td>
+                      <td class="px-4 py-3 font-mono text-sky-300">AIR-35</td>
+                      <td class="px-4 py-3">Alapfokú szakvizsga (min. Törzsőrmester, tiszta előélet, elmélet + gyakorlat)</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-medium">Police Maverick</td>
+                      <td class="px-4 py-3 font-mono text-xs">AA-AA-36</td>
+                      <td class="px-4 py-3 font-mono text-sky-300">AIR-36</td>
+                      <td class="px-4 py-3">Alapfokú szakvizsga (min. Törzsőrmester, tiszta előélet, elmélet + gyakorlat)</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-medium">Raindance</td>
+                      <td class="px-4 py-3 font-mono text-xs">AA-AA-39</td>
+                      <td class="px-4 py-3 font-mono text-amber-300">AIR-39</td>
+                      <td class="px-4 py-3">Aktív BO tagság + alapvizsga + BO Raindance taktikai vizsga</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('2.1 PIC és TFO Felosztás', [
+                  '<strong>PIC (Pilot in Command):</strong> Gépvezetés, repülésbiztonság, manőverek, leszállóhelyek.',
+                  '<strong>TFO (Tactical Flight Officer):</strong> Rádió, reflektor, MDC, fotózás/dokumentálás, éles parancsnál légi biztosítás.'
+                ])}
+                ${cardBox('2.2 Kötelező Rádiójelentések', [
+                  '<strong>Felszállás:</strong> „AIR-35 felszállt az NNI bázisról, egységünk aktív...”',
+                  '<strong>Üldözés:</strong> „AIR-35 csatlakozott az üldözéshez, a célszemélyt látjuk...”',
+                  '<strong>Visszatérés:</strong> „AIR-35 visszatért az NNI bázisra, egységünk feloszlott.”'
+                ], 'sky')}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('3.–4.', 'Repülésbiztonság és Alapfokú Légifeladatok (AIR-35, AIR-36)')}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('3. Repülésbiztonság és Leszállás', [
+                  'Felszállás előtt műszaki/üzemanyag-ellenőrzés és helipad környezetének ellenőrzése.',
+                  'Lakott terület felett tilos a veszélyes/alacsony manőverezés, hidak alatti átrepülés, „húzás”.',
+                  'Leszállás csak kijelölt helipadon, nagy nyílt terepen vagy biztosított lapostetőn (szűk utca, autópálya, vezeték/fa tilos).',
+                  'PD/OMSZ helikopter mellett magassági elkülönítés (NNI a felsőbb sávban).'
+                ], 'amber')}
+                ${cardBox('4. Üldözés, Rejtett Megfigyelés, Mesterlövész', [
+                  '<strong>Üldözés:</strong> Városrész, utca, irány, járműtípus/szín, járműváltás/gyalogos menekülés folyamatos jelentése.',
+                  '<strong>Rejtett megfigyelés:</strong> Nagy magasság, lebegés (hover), időbélyeges fotók/adatok az aktához.',
+                  '<strong>Terület/mesterlövész:</strong> Tetők és menekülési útvonalak felmérése, mesterlövész-pár ki-/beemelése.'
+                ], 'sky')}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('5.–6.', 'Raindance Taktikai Pilóta (AIR-39) és Vészhelyzetek')}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('5.1–5.3 LZ Protokoll, EXFIL és Officer Down', [
+                  'Csak éles BO művelethez vagy BO kiképzéshez, ZERO vagy BO vezetői jóváhagyással.',
+                  '<strong>Cold LZ:</strong> 360° peremvédelem; <strong>Hot LZ:</strong> 1–2 m stabil low hover.',
+                  'Kiszállás csak „Kiszállás! / Go!” vezényszóra, farokrotor tilos, emelkedés „Gép tiszta, emelkedhetsz!” jelzésre.',
+                  '<strong>EXFIL / Officer Down:</strong> Rajtaütés utáni kivonás, illetve sérült egység gyors mentése fedezőtűz/füst mellett kórházi helipadra.'
+                ], 'sky')}
+                ${cardBox('5.4 Gyakorlati Vizsga & 6. Vészhelyzetek', [
+                  '<strong>Vizsga:</strong> 1) 30 mp precíziós hover 1–2 m-en szűk tetőn; 2) DELTA kirakás + kitérő emelkedés 15 mp-en belül; 3) Éjszakai/korlátozott látási leszállás; 4) Tűz alatti kitérés és kényszerleszállás város/lakott területen kívül.',
+                  '<strong>Tűz/hiba:</strong> Emelkedés lőtávolon kívülre + TFO koordinátát ad; kritikus hiba/füstölésnél MAYDAY és nyílt/lakatlan területen kényszerleszállás. Szolgálat végén helipadon javítva, tankolva, leállítva.'
+                ], 'rose')}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      if (id === 'btk') {
+        return `
+          <div class="space-y-4">
+            <div class="rounded-xl border border-sky-500/30 bg-sky-950/25 p-5">
+              <div class="text-xs font-bold uppercase tracking-widest text-sky-400">Büntető Törvénykönyv (BTK)</div>
+              <p class="mt-2 text-sm text-slate-200">A BTK menüpont a hivatalos hivatkozásra mutat: <span class="font-mono text-sky-300">https://zizidev.hu/btk/</span>.</p>
+              <div class="mt-4">
+                <a
+                  href="https://zizidev.hu/btk/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-xl border border-sky-400/40 bg-sky-500/15 px-4 py-2.5 text-sm font-semibold text-sky-200 transition hover:bg-sky-500/25"
+                >
+                  <span>BTK megnyitása új lapon</span>
+                  <span>&nearr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (id === 'bindek') {
+        return `
+          <div class="space-y-7">
+            <div class="rounded-xl border border-sky-500/30 bg-sky-950/25 p-4">
+              <div class="text-xs font-bold uppercase tracking-widest text-sky-400">NNI — Bindek és Felszólítási Protokoll</div>
+              <p class="mt-1 text-sm text-slate-200">A <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-sky-300">[gomb]</code> helyére írd be a választott billentyűt az <strong>F8</strong> konzolban (pl. <code class="font-mono text-xs text-sky-300">num_1</code>, <code class="font-mono text-xs text-sky-300">num_2</code>).</p>
+            </div>
+
+            <section class="space-y-3">
+              ${blockHeader('1.', 'Általános Tudnivalók és Szabályok')}
+              ${cardBox('Konzol és Fegyelmi Előírások', [
+                '<strong>Beállítás (F8):</strong> <code class="font-mono text-xs text-sky-300">bind [gomb] [parancs]</code>',
+                '<strong>Eltávolítás (F8):</strong> <code class="font-mono text-xs text-sky-300">unbind [gomb]</code>',
+                '<strong>Flood / Spam tilos:</strong> Két felszólítás között legalább <strong>5–10 másodperc</strong> szünetet kell tartani.',
+                '<strong>Fedett művelet:</strong> Rejtett megfigyelés és civil beépülés közben tilos az NNI-s bind használata a rajtaütés vagy igazoltatás megkezdéséig.'
+              ], 'amber')}
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('2.', 'Járműves Felszólítások (Megaphone – /m)', 'Kizárólag szolgálati járműből használható forgalmi intézkedés, üldözés vagy megkülönböztető jelzéssel történő vonulás során.')}
+              <div class="space-y-3">
+                ${bindCard(
+                  '2.1 Félreállásra történő felszólítás (háromszori felszólítás után indulhat a menekülés/kényszerítés)',
+                  'Felszólítom az előttem haladó járművet, hogy azonnal húzódjon le az út jobb szélére, állítsa le a jármű motorját, és maradjon az autóban!',
+                  'bind [gomb] m Felszólítom az előttem haladó járművet, hogy azonnal húzódjon le az út jobb szélére, állítsa le a jármű motorját, és maradjon az autóban!'
+                )}
+                ${bindCard(
+                  '2.2 Útadás megkülönböztető jelzéssel haladó járműnek',
+                  'Felszólítom az előttem haladó járművet, hogy azonnal adjon helyet a megkülönböztető jelzéssel közlekedő járműnek!',
+                  'bind [gomb] m Felszólítom az előttem haladó járművet, hogy azonnal adjon helyet a megkülönböztető jelzéssel közlekedő járműnek!'
+                )}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('3.', 'Gyalogos és Taktikai Felszólítások (Ordítás – /s)')}
+              <div class="space-y-3">
+                ${bindCard(
+                  '3.1 Földre fektetés és megadásra felszólítás (alap elfogás / rajtaütés / kiszállítás)',
+                  'Nemzeti Nyomozó Iroda! Azonnal feküdjön a földre, és tegye a kezeit jól látható helyre a tarkójára!',
+                  'bind [gomb] s Nemzeti Nyomozó Iroda! Azonnal feküdjön a földre, és tegye a kezeit jól látható helyre a tarkójára!'
+                )}
+                ${bindCard(
+                  '3.2 Műveleti terület és kordon biztosítása (civilek távoltartása)',
+                  'Nemzeti Nyomozó Iroda! Hatósági műveleti terület, azonnal hagyja el a helyszínt és lépjen a kordon mögé!',
+                  'bind [gomb] s Nemzeti Nyomozó Iroda! Hatósági műveleti terület, azonnal hagyja el a helyszínt és lépjen a kordon mögé!'
+                )}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      if (id === 'segedlet') {
+        return `
+          <div class="space-y-7">
+            <div class="rounded-xl border border-sky-500/30 bg-sky-950/25 p-4">
+              <div class="text-xs font-bold uppercase tracking-widest text-sky-400">NNI — Aktakészítési Segédlet</div>
+              <p class="mt-1 text-sm text-slate-200">Hivatalos nyomozati dossziék nyitási engedélye, felépítése, Google Docs / Discord <strong>#akták</strong> rendje és lezárási szabályai.</p>
+            </div>
+
+            <section class="space-y-3">
+              ${blockHeader('1.–2.', 'Aktanyitási Engedély, Cél, Fejléc és Iktatószám')}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('1. Engedély és Kötelező Aktanyitás', [
+                  '<strong>Aktanyitási engedély:</strong> Aki aktát szeretne nyitni, annak először engedélyt kell kérnie a <strong>felső vezetőségtől (ZERO)</strong>, és az ő jóváhagyásával / nyitásával indul el az ügy.',
+                  '<strong>Kötelező esetek:</strong> Szervezett bűnözés, fegyver- és kábítószer-kereskedelem, emberölés, zsarolás, illetve házkutatási/elfogatóparancs, fedett vásárlás vagy DELTA rajtaütés.',
+                  '<strong>Jóváhagyás:</strong> Csak formailag hibátlan, hivatalos fejléces, iktatószámos és bizonyítékokkal alátámasztott aktára ad ki parancsot a ZERO.'
+                ], 'amber')}
+                ${cardBox('2. Google Docs, Iktatószám és #akták', [
+                  'Kizárólag <strong>Google Docs</strong>-ban készül, „a link birtokában bárki” megosztással, a hivatalos NNI fejléccel.',
+                  '<strong>Iktatószámot</strong> a vezetőségtől (ZERO) kell kérni, tilos kitalálni vagy üresen hagyni, és változtatás nélkül be kell írni a fejlécbe.',
+                  'Már az elindításkor azonnal be kell küldeni a Discord <strong>#akták</strong> csatornába.'
+                ], 'sky')}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('3.–4.', 'A Nyomozati Akta Felépítése és Minőségi Követelmények')}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${cardBox('3. Kötelező Felépítés', [
+                  '<strong>Hivatalos fejléc blokk:</strong> Ügy megnevezése/fedőneve, Iktatószám, Nyitás dátuma, Vezető nyomozó(k), Állapot.',
+                  '<strong>1. Személyi és járműprofilok (MDC):</strong> Adatok, lakcímek/ingatlanok, telefonszám/priusz, arcfotó, járművek.',
+                  '<strong>2. Kapcsolati háló:</strong> Találkozók, bűntársak/beszállítók/futárok/vevők, bűnszervezet/pozíció.',
+                  '<strong>3. Kronologikus eseménynapló:</strong> [Dátum – Óra:Perc] bontásban, azonnal frissítve.',
+                  '<strong>4. Vizuális és technikai bizonyítékok:</strong> Dátum/időbélyeges fotók/videók, lehallgatás, GPS, BTO jelentések, jelölt pénz.',
+                  '<strong>5. Vezetőségi indítvány / kérelem:</strong> Pontos engedélykérés a ZERO részére.'
+                ], 'sky')}
+                ${cardBox('4. Minőségi Követelmények', [
+                  '<strong>Képek beágyazása:</strong> Közvetlenül a dokumentumba beillesztve, olvasható méretben (nem lejáró külső linkként).',
+                  '<strong>Maszkos elkövető:</strong> Csak több összekapcsoló bizonyíték (rendszám, hang, ruházat, BTO/telefonadat) alapján azonosítható.',
+                  '<strong>Tárgyilagos stílus:</strong> Hivatalos hatósági irat — szleng és személyes vélemény kerülendő.'
+                ])}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              ${blockHeader('5.', 'Benyújtás, Végrehajtás és Lezárás Menete')}
+              ${cardBox('7 Lépéses Folyamat', [
+                '<strong>1. Engedélykérés és iktatószám:</strong> Felső vezetőségi (ZERO) engedélykérés, iktatószám igénylése, Google Docs létrehozása a fejléccel.',
+                '<strong>2. Azonnali Discord fórum (#akták):</strong> Új fórumbejegyzés az elején <code class="font-mono text-xs text-sky-300">[Iktatószám] - [Akta címe]</code> címmel és a Google Docs linkkel.',
+                '<strong>3. Folyamatos dokumentálás:</strong> Minden új megfigyelés, kép, lehallgatás és esemény azonnal ugyanebbe a dokumentumba kerül.',
+                '<strong>4. Jóváhagyás kérése:</strong> A bizonyítékok összeállása után a ZERO jóváhagyásának kérése.',
+                '<strong>5. Végrehajtás:</strong> A ZERO engedélye után BRAVO, DELTA és CHARLIE végrehajtja a rajtaütést, házkutatást és lefoglalást.',
+                '<strong>6. Zárójelentés és archiválás:</strong> Elfogottak, bűnjelek és büntetések rögzítése a végén, majd lezárás jelzése a vezetőségnek.',
+                '<strong>7. Lezárt akta jutalmazása:</strong> Lezárt akta esetén — akár sikeres, akár végül nem sikerült lezárni — ha rendesen ki van dolgozva, szépen lett vele foglalkozva és idő lett rászánva, a készítő/közreműködők pluszban részesülnek.'
+              ], 'emerald')}
+            </section>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    let activeId = SECTIONS.find((s) => !s.url).id;
     let searchQuery = '';
 
     const navContainer = document.getElementById('navContainer');
@@ -308,7 +1118,7 @@
           item.title.toLowerCase().includes(searchQuery) ||
           item.category.toLowerCase().includes(searchQuery) ||
           (item.subtitle && item.subtitle.toLowerCase().includes(searchQuery)) ||
-          item.content.toLowerCase().includes(searchQuery)
+          item.plainText.toLowerCase().includes(searchQuery)
         );
       });
 
@@ -334,6 +1144,9 @@
           const itemsHtml = grouped[category]
             .map((item) => {
               const isActive = item.id === activeId;
+              const externalBadge = item.url
+                ? `<span class="ml-auto text-[10px] font-semibold uppercase tracking-wider text-sky-400">Külső &nearr;</span>`
+                : '';
               return `
                 <button
                   type="button"
@@ -344,12 +1157,15 @@
                       : 'border-transparent text-slate-300 hover:border-slate-800 hover:bg-slate-800/60 hover:text-white'
                   }"
                 >
-                  <span class="text-sm font-medium ${isActive ? 'text-sky-300' : 'group-hover:text-sky-200'}">
-                    ${item.title}
-                  </span>
+                  <div class="flex w-full items-center gap-2">
+                    <span class="text-sm font-medium ${isActive ? 'text-sky-300' : 'group-hover:text-sky-200'}">
+                      ${item.title}
+                    </span>
+                    ${externalBadge}
+                  </div>
                   ${
                     item.subtitle
-                      ? `<span class="mt-0.5 text-[11px] text-slate-400">${item.subtitle}</span>`
+                      ? `<span class="mt-0.5 line-clamp-1 text-[11px] text-slate-400">${item.subtitle}</span>`
                       : ''
                   }
                 </button>
@@ -372,7 +1188,14 @@
 
       document.querySelectorAll('.nav-item').forEach((btn) => {
         btn.addEventListener('click', () => {
-          activeId = btn.getAttribute('data-id');
+          const id = btn.getAttribute('data-id');
+          const target = SECTIONS.find((s) => s.id === id);
+          if (target && target.url) {
+            window.open(target.url, '_blank', 'noopener,noreferrer');
+            closeMobileMenu();
+            return;
+          }
+          activeId = id;
           renderNav();
           renderActiveSection();
           closeMobileMenu();
@@ -381,15 +1204,13 @@
     }
 
     function renderActiveSection() {
-      const index = SECTIONS.findIndex((s) => s.id === activeId);
+      const index = SECTIONS.findIndex((s) => s.id === activeId && !s.url);
       const section = index >= 0 ? SECTIONS[index] : SECTIONS[0];
       activeId = section.id;
 
       currentCategoryBadge.textContent = section.category;
-      currentTitle.textContent = section.subtitle
-        ? `${section.title} — ${section.subtitle}`
-        : section.title;
-      contentBox.textContent = section.content;
+      currentTitle.textContent = section.title;
+      contentBox.innerHTML = renderRichContent(section.id);
       pageCounter.textContent = `${index + 1} / ${SECTIONS.length}`;
 
       prevBtn.disabled = index <= 0;
@@ -397,29 +1218,26 @@
       document.title = `${section.title} | Műveleti Tudásbázis`;
     }
 
-    prevBtn.addEventListener('click', () => {
-      const idx = SECTIONS.findIndex((s) => s.id === activeId);
-      if (idx > 0) {
-        activeId = SECTIONS[idx - 1].id;
+    function stepSection(direction) {
+      let idx = SECTIONS.findIndex((s) => s.id === activeId) + direction;
+      while (idx >= 0 && idx < SECTIONS.length && SECTIONS[idx].url) {
+        idx += direction;
+      }
+      if (idx >= 0 && idx < SECTIONS.length) {
+        activeId = SECTIONS[idx].id;
         renderNav();
         renderActiveSection();
       }
-    });
+    }
 
-    nextBtn.addEventListener('click', () => {
-      const idx = SECTIONS.findIndex((s) => s.id === activeId);
-      if (idx < SECTIONS.length - 1) {
-        activeId = SECTIONS[idx + 1].id;
-        renderNav();
-        renderActiveSection();
-      }
-    });
+    prevBtn.addEventListener('click', () => stepSection(-1));
+    nextBtn.addEventListener('click', () => stepSection(1));
 
     copyBtn.addEventListener('click', async () => {
       const section = SECTIONS.find((s) => s.id === activeId);
       if (!section) return;
       try {
-        await navigator.clipboard.writeText(section.content);
+        await navigator.clipboard.writeText(section.plainText);
         copyBtnText.textContent = 'Másolva!';
         setTimeout(() => {
           copyBtnText.textContent = 'Szöveg másolása';
