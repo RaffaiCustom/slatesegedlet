@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="hu" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NNI — Tananyag &amp; Műveleti Segédlet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            tactical: {
+              bg: '#090d16',
+              panel: '#0f172a',
+              card: '#131c31',
+              border: '#1e293b',
+              accent: '#38bdf8',
+              accentSoft: 'rgba(56, 189, 248, 0.12)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #090d16;
+      color: #e2e8f0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .tactical-grid {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .doc-content {
+      white-space: pre-wrap;
+      line-height: 1.7;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #243249;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334666;
+    }
+  </style>
+</head>
+<body class="tactical-grid min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Felső sáv -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0b1120]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="inline-flex items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900 p-2 text-slate-300 hover:border-sky-500/50 hover:text-sky-300 lg:hidden"
+          aria-label="Menü megnyitása"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-500/10 text-sky-400 shadow-lg shadow-sky-950/50">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-bold tracking-wider text-white sm:text-base">MŰVELETI TUDÁSBÁZIS</span>
+            <span class="rounded border border-sky-500/30 bg-sky-500/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-sky-300">
+              v1.0
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Tananyagok, szabályzatok, segédletek és hivatkozások</p>
+        </div>
+      </div>
+
+      <!-- Kereső -->
+      <div class="relative hidden w-72 md:block lg:w-80">
+        <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Keresés a menüpontok között..."
+          class="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2 pl-9 pr-3 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-sky-500/60 focus:ring-2 focus:ring-sky-500/20"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobil háttér -->
+  <div id="mobileBackdrop" class="fixed inset-0 z-30 hidden bg-black/70 backdrop-blur-xs lg:hidden"></div>
+
+  <div class="mx-auto flex w-full max-w-7xl flex-1 gap-6 px-4 py-6 sm:px-6">
+    <!-- Oldalsáv -->
+    <aside
+      id="sidebar"
+      class="fixed inset-y-0 left-0 z-40 w-80 -translate-x-full overflow-y-auto border-r border-slate-800/90 bg-[#0c1322] p-4 transition-transform duration-200 lg:static lg:z-auto lg:w-72 lg:shrink-0 lg:translate-x-0 lg:rounded-2xl lg:border lg:bg-slate-900/70 lg:p-4 lg:backdrop-blur-sm"
+    >
+      <div class="mb-3 flex items-center justify-between lg:hidden">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Navigáció</span>
+        <button id="closeMobileBtn" type="button" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobil kereső -->
+      <div class="relative mb-4 md:hidden">
+        <input
+          id="mobileSearchInput"
+          type="text"
+          placeholder="Keresés..."
+          class="w-full rounded-xl border border-slate-800 bg-slate-950/90 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none focus:border-sky-500/60"
+        />
+      </div>
+
+      <nav id="navContainer" class="space-y-5"></nav>
+    </aside>
+
+    <!-- Fő tartalom -->
+    <main class="min-w-0 flex-1">
+      <div class="rounded-2xl border border-slate-800/90 bg-slate-900/75 p-5 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-7">
+        <!-- Kategória jelvény + gombok -->
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <span
+              id="currentCategoryBadge"
+              class="inline-flex items-center rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-sky-300"
+            >
+              Általános
+            </span>
+            <h1 id="currentTitle" class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Általános tananyag
+            </h1>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="copyBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-sky-500/50 hover:bg-slate-800 hover:text-sky-300"
+            >
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copyBtnText">Szöveg másolása</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tartalom doboz -->
+        <div id="contentBox" class="doc-content rounded-xl border border-slate-800/80 bg-[#090e1a] p-5 text-sm text-slate-200 sm:text-[15px]"></div>
+
+        <!-- Előző / Következő navigáció -->
+        <div class="mt-6 flex items-center justify-between gap-4 border-t border-slate-800/80 pt-4">
+          <button
+            id="prevBtn"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-300 transition hover:border-slate-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <span>&larr; Előző</span>
+          </button>
+          <span id="pageCounter" class="text-xs font-medium text-slate-500">1 / 9</span>
+          <button
+            id="nextBtn"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-300 transition hover:border-slate-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <span>Következő &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Ide kerülnek majd a szövegek mindegyik külön menüponthoz
+    const SECTIONS = [
+      {
+        id: 'altalanos-tananyag',
+        category: 'Általános',
+        title: 'Általános tananyag',
+        content: 'Ide kerül az Általános tananyag szövege.'
+      },
+      {
+        id: 'bo-tananyag',
+        category: 'Alosztályok',
+        title: 'BO tananyag',
+        subtitle: 'Bevetési Osztály tananyag',
+        content: 'Ide kerül a Bevetési Osztály (BO) tananyag szövege.'
+      },
+      {
+        id: 'bto-tananyag',
+        category: 'Alosztályok',
+        title: 'BTO tananyag',
+        subtitle: 'Bűnügyi Technikai Osztály tananyag',
+        content: 'Ide kerül a Bűnügyi Technikai Osztály (BTO) tananyag szövege.'
+      },
+      {
+        id: 'tusztargyalas',
+        category: 'Egyéb vizsgaköteles dolgok',
+        title: 'Túsztárgyalás',
+        subtitle: 'Túsztárgyalási Szabályzat és Protokoll',
+        content: 'Ide kerül a Túsztárgyalási Szabályzat és Protokoll szövege.'
+      },
+      {
+        id: 'repules',
+        category: 'Egyéb vizsgaköteles dolgok',
+        title: 'Repülés',
+        subtitle: 'Repülési Tananyag és Szabályzat',
+        content: 'Ide kerül a Repülési Tananyag és Szabályzat szövege.'
+      },
+      {
+        id: 'btk',
+        category: 'Hasznos linkek',
+        title: 'BTK',
+        content: 'Ide kerül a BTK tartalma vagy hivatkozásai.'
+      },
+      {
+        id: 'bindek',
+        category: 'Hasznos linkek',
+        title: 'Bindek',
+        content: 'Ide kerülnek a Bindek.'
+      },
+      {
+        id: 'segedlet',
+        category: 'Aktaíráshoz',
+        title: 'Segédlet',
+        subtitle: 'Akta segédlet',
+        content: 'Ide kerül az Akta segédlet szövege.'
+      },
+      {
+        id: 'fejlec',
+        category: 'Aktaíráshoz',
+        title: 'Fejléc',
+        subtitle: 'Akta Fejléc',
+        content: 'Ide kerül az Akta Fejléc szövege.'
+      }
+    ];
+
+    let activeId = SECTIONS[0].id;
+    let searchQuery = '';
+
+    const navContainer = document.getElementById('navContainer');
+    const currentCategoryBadge = document.getElementById('currentCategoryBadge');
+    const currentTitle = document.getElementById('currentTitle');
+    const contentBox = document.getElementById('contentBox');
+    const pageCounter = document.getElementById('pageCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const copyBtnText = document.getElementById('copyBtnText');
+
+    const sidebar = document.getElementById('sidebar');
+    const mobileBackdrop = document.getElementById('mobileBackdrop');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const closeMobileBtn = document.getElementById('closeMobileBtn');
+    const searchInput = document.getElementById('searchInput');
+    const mobileSearchInput = document.getElementById('mobileSearchInput');
+
+    function openMobileMenu() {
+      sidebar.classList.remove('-translate-x-full');
+      mobileBackdrop.classList.remove('hidden');
+    }
+
+    function closeMobileMenu() {
+      sidebar.classList.add('-translate-x-full');
+      mobileBackdrop.classList.add('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', openMobileMenu);
+    closeMobileBtn.addEventListener('click', closeMobileMenu);
+    mobileBackdrop.addEventListener('click', closeMobileMenu);
+
+    function handleSearch(value) {
+      searchQuery = value.trim().toLowerCase();
+      if (searchInput.value !== value) searchInput.value = value;
+      if (mobileSearchInput.value !== value) mobileSearchInput.value = value;
+      renderNav();
+    }
+
+    searchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+    mobileSearchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+
+    function renderNav() {
+      const filtered = SECTIONS.filter((item) => {
+        if (!searchQuery) return true;
+        return (
+          item.title.toLowerCase().includes(searchQuery) ||
+          item.category.toLowerCase().includes(searchQuery) ||
+          (item.subtitle && item.subtitle.toLowerCase().includes(searchQuery)) ||
+          item.content.toLowerCase().includes(searchQuery)
+        );
+      });
+
+      const grouped = filtered.reduce((acc, item) => {
+        if (!acc[item.category]) acc[item.category] = [];
+        acc[item.category].push(item);
+        return acc;
+      }, {});
+
+      const categories = Object.keys(grouped);
+
+      if (categories.length === 0) {
+        navContainer.innerHTML = `
+          <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-center text-xs text-slate-400">
+            Nincs találat a keresésre.
+          </div>
+        `;
+        return;
+      }
+
+      navContainer.innerHTML = categories
+        .map((category) => {
+          const itemsHtml = grouped[category]
+            .map((item) => {
+              const isActive = item.id === activeId;
+              return `
+                <button
+                  type="button"
+                  data-id="${item.id}"
+                  class="nav-item group flex w-full flex-col items-start rounded-xl border px-3 py-2.5 text-left transition ${
+                    isActive
+                      ? 'border-sky-500/50 bg-sky-500/15 text-white shadow-sm shadow-sky-950'
+                      : 'border-transparent text-slate-300 hover:border-slate-800 hover:bg-slate-800/60 hover:text-white'
+                  }"
+                >
+                  <span class="text-sm font-medium ${isActive ? 'text-sky-300' : 'group-hover:text-sky-200'}">
+                    ${item.title}
+                  </span>
+                  ${
+                    item.subtitle
+                      ? `<span class="mt-0.5 text-[11px] text-slate-400">${item.subtitle}</span>`
+                      : ''
+                  }
+                </button>
+              `;
+            })
+            .join('');
+
+          return `
+            <div>
+              <div class="mb-2 px-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                ${category}
+              </div>
+              <div class="space-y-1">
+                ${itemsHtml}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeId = btn.getAttribute('data-id');
+          renderNav();
+          renderActiveSection();
+          closeMobileMenu();
+        });
+      });
+    }
+
+    function renderActiveSection() {
+      const index = SECTIONS.findIndex((s) => s.id === activeId);
+      const section = index >= 0 ? SECTIONS[index] : SECTIONS[0];
+      activeId = section.id;
+
+      currentCategoryBadge.textContent = section.category;
+      currentTitle.textContent = section.subtitle
+        ? `${section.title} — ${section.subtitle}`
+        : section.title;
+      contentBox.textContent = section.content;
+      pageCounter.textContent = `${index + 1} / ${SECTIONS.length}`;
+
+      prevBtn.disabled = index <= 0;
+      nextBtn.disabled = index >= SECTIONS.length - 1;
+      document.title = `${section.title} | Műveleti Tudásbázis`;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      const idx = SECTIONS.findIndex((s) => s.id === activeId);
+      if (idx > 0) {
+        activeId = SECTIONS[idx - 1].id;
+        renderNav();
+        renderActiveSection();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      const idx = SECTIONS.findIndex((s) => s.id === activeId);
+      if (idx < SECTIONS.length - 1) {
+        activeId = SECTIONS[idx + 1].id;
+        renderNav();
+        renderActiveSection();
+      }
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const section = SECTIONS.find((s) => s.id === activeId);
+      if (!section) return;
+      try {
+        await navigator.clipboard.writeText(section.content);
+        copyBtnText.textContent = 'Másolva!';
+        setTimeout(() => {
+          copyBtnText.textContent = 'Szöveg másolása';
+        }, 1500);
+      } catch {
+        copyBtnText.textContent = 'Hiba másoláskor';
+        setTimeout(() => {
+          copyBtnText.textContent = 'Szöveg másolása';
+        }, 1500);
+      }
+    });
+
+    renderNav();
+    renderActiveSection();
+  </script>
+</body>
+</html>
