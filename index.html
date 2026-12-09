@@ -412,6 +412,14 @@ Szakmai Tananyag és Pilóta Szabályzat (SOP)
         plainText: 'A BTK menüpont a https://zizidev.hu/btk/ oldalra irányít.'
       },
       {
+        id: 'celos-targy-atadas-atvetel',
+        category: 'Hasznos linkek',
+        title: 'Célos/Tárgy átadás/átvétel',
+        subtitle: 'Külső hivatkozás: raffaicustom.github.io/slatenniatado',
+        url: 'https://raffaicustom.github.io/slatenniatado/',
+        plainText: 'A Célos/Tárgy átadás/átvétel menüpont a https://raffaicustom.github.io/slatenniatado/ oldalra irányít.'
+      },
+      {
         id: 'bindek',
         category: 'Hasznos linkek',
         title: 'Bindek',
@@ -944,6 +952,28 @@ bind [gomb] s Nemzeti Nyomozó Iroda! Hatósági műveleti terület, azonnal hag
                   class="inline-flex items-center gap-2 rounded-xl border border-sky-400/40 bg-sky-500/15 px-4 py-2.5 text-sm font-semibold text-sky-200 transition hover:bg-sky-500/25"
                 >
                   <span>BTK megnyitása új lapon</span>
+                  <span>&nearr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (id === 'celos-targy-atadas-atvetel') {
+        return `
+          <div class="space-y-4">
+            <div class="rounded-xl border border-sky-500/30 bg-sky-950/25 p-5">
+              <div class="text-xs font-bold uppercase tracking-widest text-sky-400">Célos/Tárgy átadás/átvétel</div>
+              <p class="mt-2 text-sm text-slate-200">A Célos/Tárgy átadás/átvétel menüpont a hivatalos hivatkozásra mutat: <span class="font-mono text-sky-300">https://raffaicustom.github.io/slatenniatado/</span>.</p>
+              <div class="mt-4">
+                <a
+                  href="https://raffaicustom.github.io/slatenniatado/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-xl border border-sky-400/40 bg-sky-500/15 px-4 py-2.5 text-sm font-semibold text-sky-200 transition hover:bg-sky-500/25"
+                >
+                  <span>Célos/Tárgy átadás/átvétel megnyitása új lapon</span>
                   <span>&nearr;</span>
                 </a>
               </div>
